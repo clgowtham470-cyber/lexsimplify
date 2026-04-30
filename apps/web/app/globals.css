@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  body {
+    @apply font-body text-gray-800 bg-gray-50 antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-saffron text-white font-semibold rounded-xl
+           hover:bg-saffron-600 transition-all duration-300
+           shadow-lg shadow-saffron/25 hover:shadow-xl hover:shadow-saffron/30
+           active:scale-[0.98] hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-navy text-white font-semibold rounded-xl
+           hover:bg-navy-700 transition-all duration-300
+           shadow-lg shadow-navy/25 hover:shadow-xl hover:shadow-navy/30
+           active:scale-[0.98] hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 border-2 border-navy text-navy font-semibold rounded-xl
+           hover:bg-navy hover:text-white transition-all duration-300
+           active:scale-[0.98];
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-lg shadow-gray-200/50 border border-gray-100
+           transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-xl rounded-2xl shadow-lg border border-white/20;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white border border-gray-200 rounded-xl
+           focus:ring-2 focus:ring-saffron/50 focus:border-saffron
+           transition-all duration-200 outline-none
+           placeholder:text-gray-400;
+  }
+
+  .risk-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider;
+  }
+
+  .risk-danger {
+    @apply risk-badge bg-danger-light text-danger;
+  }
+
+  .risk-caution {
+    @apply risk-badge bg-caution-light text-caution;
+  }
+
+  .risk-safe {
+    @apply risk-badge bg-safe-light text-safe;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Premium Glowing Animations */
+@keyframes mesh {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-mesh {
+  animation: mesh 15s ease-in-out infinite alternate;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.glowing-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.15;
+}
+
+.blob-saffron {
+  background: #FF9933;
+  top: -10%;
+  right: -10%;
+}
+
+.blob-navy {
+  background: #1a2744;
+  bottom: -10%;
+  left: -10%;
+}
+
+.blob-amber {
+  background: #F59E0B;
+  top: 30%;
+  left: 20%;
+}
+
+@keyframes mesh {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  33% { transform: translate(10%, -10%) scale(1.1) rotate(10deg); }
+  66% { transform: translate(-5%, 5%) scale(0.9) rotate(-5deg); }
+  100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+}
+
+.animate-mesh {
+  animation: mesh 20s ease-in-out infinite alternate;
+}
+
+/* Progress bar animation */
+@keyframes progress-stripe {
+  from { background-position: 1rem 0; }
+  to { background-position: 0 0; }
+}
+
+.progress-striped {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255,255,255,0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255,255,255,0.15) 50%,
+    rgba(255,255,255,0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+  animation: progress-stripe 0.5s linear infinite;
+}

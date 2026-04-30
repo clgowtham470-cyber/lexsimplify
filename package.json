@@ -1,0 +1,17 @@
+{
+  "name": "lexsimplify",
+  "version": "1.0.0",
+  "description": "LexSimplify - Legal Document Plain Language Translator",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "database"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w apps/web",
+    "dev:api": "npm run dev -w apps/api",
+    "build": "npm run build -w apps/web",
+    "start": "npm run start -w apps/web"
+  }
+}
